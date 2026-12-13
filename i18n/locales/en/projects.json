@@ -1,104 +1,198 @@
 {
   "projects": {
-    "label": "Projects",
-    "title": "My projects",
-    "titleLead": "My",
-    "titleAccent": "projects",
-    "subtitle": "School and personal projects: web, data and applications.",
-    "about": "About the project",
-    "view": "View",
-    "viewCode": "View the code on GitHub",
-    "viewDemo": "View the demo",
-    "stack": "Technologies",
-    "features": "What the project includes",
-    "learned": "What I learned",
-    "context": "Context",
-    "back": "All my projects",
-    "next": "Next project",
-    "notFound": "Project not found.",
+    "title": "Projects",
+    "lead": "Three pieces of software I designed and shipped, then my school and team projects.",
+    "others_title": "Other projects",
     "contexts": {
-      "school": "School project",
       "personal": "Personal project",
+      "school": "School project",
       "team": "Team of 3"
     },
-    "tags": {
-      "ia": "AI",
-      "web": "Web",
-      "data": "Data",
-      "design": "Design",
-      "jeu": "Game",
-      "desktop": "Desktop",
-      "poo": "OOP",
-      "tests": "Tests"
+    "links": {
+      "repo": "Code",
+      "site": "Website",
+      "download": "Download"
     },
+    "open": "Open the project",
+    "back": "All projects",
+    "next": "Next project",
+    "stack": "Technologies",
+    "features": "What it does",
+    "tech": "Under the hood",
+    "learned": "What I learned",
+    "measures": "Published measurements",
+    "gallery": "Screenshots",
+    "shot_note": "Real screenshots of the app.",
+    "notFound": "This project doesn't exist.",
     "items": {
+      "aybar": {
+        "excerpt": "A dock that replaces the Windows taskbar: apps on the left, 40 widgets to pick from, and a panel behind each one.",
+        "description": "AyBar replaces the Windows taskbar with a dock. Pinned apps and open windows sit on the left, widgets on the right: clock, sound, network, Bluetooth, notes, music, Discord voice, and Claude, ChatGPT, Gemini and Cursor usage limits. Each widget opens a panel. It installs without admin rights and updates itself, never during a game.",
+        "features": [
+          "Three modes (Global, Dev, Game), each with its own widgets and power settings",
+          "Boost: high-performance power plan and background apps closed, then everything is put back",
+          "Usage limits for Claude (several accounts), ChatGPT, Gemini and Cursor",
+          "Now playing and Discord voice: who is talking, mute, per-person volume",
+          "Notes saved on every keystroke, with a plain notes.md copy on disk",
+          "Several screens, 9 styles in light and dark, dock at the bottom or the top"
+        ],
+        "tech": [
+          "Electron main process in JavaScript, Windows calls in PowerShell and C#.",
+          "A smoke test runs the app in simulated mode, kills AyBar mid-note and checks nothing is lost.",
+          "NSIS installer built with electron-builder, released by tag on GitHub, updates in the background."
+        ],
+        "measures": [
+          "0.6 to 1% CPU and about 85 MB when idle (Windows 11)",
+          "About 0.1% CPU during a fullscreen game",
+          "51 ms at worst from a click to the panel on screen, over 30 panels (Linux, simulated mode)"
+        ],
+        "shots": [
+          "AyBar's Now playing panel: a track on Spotify, the seek bar, volume and pinned playlists.",
+          "AyBar's Claude panel: 5-hour session at 39%, week at 67%, reset times.",
+          "AyBar settings: the Global, Dev and Game modes, and the 9 styles.",
+          "AyBar's Notes panel with a shopping list.",
+          "AyBar's Network panel: 1 Gb/s Ethernet, live rates and a Bluetooth keyboard.",
+          "AyBar's Screen time panel: 3 hours today and the weekly average."
+        ]
+      },
+      "lueur": {
+        "excerpt": "A small Windows app that drives every LED in the PC: strips behind the screen, mouse, keyboard, RAM and graphics card.",
+        "description": "Lueur drives the PC lighting from a single app: ambilight behind the screen and everything OpenRGB supports. Each device goes on a map of the desk, and the ambilight takes the colour of the nearest screen edge. No account, no telemetry: the app only talks to the PC, and to GitHub for updates.",
+        "features": [
+          "Three moods: Light, Balanced and Cinema, which turns on by itself when a video goes fullscreen",
+          "Desk map: screens, tower, keyboard and mouse placed where they really are",
+          "One role per device: ambilight, fixed colour, effects only, or off",
+          "Discord or WhatsApp notifications as a soft breathing light in the app's colour",
+          "JSON effects, started with a click or through a local API documented for AI agents",
+          "In-app updates with a SHA-256 checksum check"
+        ],
+        "tech": [
+          "Python engine: screen capture with dxcam, colour maths with NumPy, devices driven through OpenRGB.",
+          "HTML interface in a pywebview window, tray icon with pystray.",
+          "PyInstaller executable and Inno Setup installer, no admin rights needed."
+        ],
+        "measures": [
+          "About 0.8% CPU in the Light mood",
+          "About 2.8% in the Cinema mood, fullscreen video",
+          "Measured on a Ryzen 5 5600X with 2 strips of 54 LEDs and a 1080p screen"
+        ],
+        "shots": [
+          "Lueur, Ambiance tab: live preview of the LEDs around the screen.",
+          "Lueur, Devices tab: the desk map with two screens and an LED strip around the main one.",
+          "Lueur, Effects tab: the list of effects to start."
+        ]
+      },
+      "cintre": {
+        "excerpt": "A wardrobe in your phone: your clothes, your wishlist, your outfits and a calendar. Everything stays on the device.",
+        "description": "Cintré is a digital wardrobe made for the phone. You store what you own, note what you want, put outfits together and spot the pieces forgotten at the back of the drawer. No account, no server: data stays in the browser, with a JSON export to back it up.",
+        "features": [
+          "Wardrobe with search, filters, sorting and grouping by storage or type",
+          "Item sheet with photos, material, size and cost per wear",
+          "Outfit builder, with ideas based on colour harmony",
+          "Calendar of worn and planned outfits",
+          "Forgotten pieces flagged after 30 days without being worn",
+          "Installable app that works offline, with a demo mode"
+        ],
+        "tech": [
+          "React 19 and TypeScript, with Vite and react-router; state handled with useReducer and Context.",
+          "Items in localStorage, photos in IndexedDB, resized to 800 px.",
+          "Unit and integration tests with Vitest and Testing Library, full journeys with Playwright; nothing ships if a test fails."
+        ],
+        "shots": [
+          "Cintré home screen on a phone: “Ta garde-robe, enfin visible.” with the add-item and wardrobe buttons.",
+          "Cintré demo wardrobe: a reminder that 2 pieces are sleeping in the wardrobe, and a linen shirt flagged to wear again.",
+          "Cintré outfits: the “Sortie d'été” outfit with a floral dress, black boots and a bag.",
+          "Cintré calendar: December 2026, with outfits logged on the 8th, 10th and 12th."
+        ]
+      },
+      "barca-tickets": {
+        "excerpt": "The REST ticketing API for FC Barcelona matches: socio presale, payment, unique-code tickets and gate control.",
+        "description": "Barça Tickets is the ticketing API for FC Barcelona matches at the Spotify Camp Nou. It handles the schedule, buying seats by stand, the socio presale, payment, unique-code tickets and scanning them at the stadium. A postponed match notifies ticket holders; a cancelled one refunds them. Every route can be tried in Swagger.",
+        "features": [
+          "Buying by stand, a 4-ticket limit per match and sold-out stands",
+          "Presale for socios only, with a 20% discount",
+          "Unique-code tickets, scanned at the gate by a steward",
+          "Match postponement and cancellation, with automatic refunds",
+          "Roles and permissions: admin, socio, supporter, steward",
+          "Swagger documentation and a demo data set"
+        ],
+        "tech": [
+          "Express 5 and TypeScript, organised in Clean Architecture: one context per domain, in layers.",
+          "SQLite database with TypeORM, inputs validated with zod, JWT authentication.",
+          "Back-end coursework, 3rd year at Sup de Vinci Bordeaux."
+        ],
+        "shots": []
+      },
       "cerealis": {
-        "excerpt": "An app that predicts the best time to sell cereal crops, with Python and Vue 3.",
-        "description": "I built Cerealis to predict the best time to sell cereal crops. The FastAPI back end exposes endpoints to read and add data, stored in a SQLite database with CSV export. The scikit-learn model is trained on monthly series from 1996 to 2025. The Vue 3 and TypeScript front end shows a dashboard, a map and a price chart. The whole project starts with Docker Compose.",
+        "excerpt": "An app that predicts the best time to sell cereals, built with Python and Vue 3.",
+        "description": "I built Cerealis to predict the best time to sell cereals. The FastAPI back end exposes endpoints to read and add data, stored in a SQLite database with CSV export. The scikit-learn model relies on monthly series from 1996 to 2025. The Vue 3 and TypeScript front end shows a dashboard, a map and a price chart. Everything starts with Docker Compose.",
         "features": [
           "FastAPI endpoints to read and add data",
           "SQLite database with CSV export",
           "Monthly series from 1996 to 2025",
           "scikit-learn prediction model",
           "Dashboard, map and price chart",
-          "Launch with Docker Compose"
+          "Runs with Docker Compose"
         ],
         "learned": [
-          "Designing a FastAPI API: I separate read and write routes, and I check the data I receive.",
+          "Designing a FastAPI API: I split read and write routes, and I check incoming data.",
           "Keeping the same data format across the SQLite database, the CSV export and the Vue front end.",
           "Preparing time-series data before training a scikit-learn model."
-        ]
-      },
-      "bibliotheque": {
-        "excerpt": "A Python library management app, built in a team of three.",
-        "description": "Bibliothèque is a Python app I built in a team of three. It manages users, books and their copies, loans with a return deadline, subscriptions, reservations with a waiting queue and penalties. Histories exist on the user side and on the book side. Data is saved as JSON, with CSV import and export. The interface is built with Tkinter and the code is covered by pytest tests.",
-        "features": [
-          "Users, books and copies",
-          "Loans with a return deadline",
-          "Subscriptions, reservations and waiting queue",
-          "Penalties and histories",
-          "JSON saving, CSV import and export",
-          "Tkinter interface and pytest tests"
         ],
-        "learned": [
-          "Modelling a domain with OOP: loan, reservation and penalty rules must stay consistent across classes.",
-          "Working on a shared Git repository with three people, with regular commits.",
-          "Writing pytest tests: I learned to read a test to understand what it checks, instead of copying it."
-        ]
+        "shots": []
       },
       "donjonpad": {
-        "excerpt": "A desktop adventurer guild management game, in C# and Avalonia.",
-        "description": "DonjonPAD is an adventurer guild management game I developed in C# with Avalonia. The nine hero classes are created through a HeroFactory. I handle missions, random events, the merchant and recruitment, as well as the application states and screens.",
+        "excerpt": "A desktop game about managing an adventurers' guild, in C# and Avalonia.",
+        "description": "DonjonPAD is a game about managing an adventurers' guild, which I built in C# with Avalonia. The nine hero classes are created through a HeroFactory. I handle missions, random events, the merchant and recruitment, as well as the application states and screens.",
         "features": [
           "Nine hero classes created through a HeroFactory",
-          "Missions and their results",
+          "Missions and their outcomes",
           "Random events",
           "Merchant and hero recruitment",
           "Application states and screens",
-          "Avalonia graphical interface"
+          "Avalonia user interface"
         ],
         "learned": [
-          "Structuring a game into classes (heroes, missions, events) instead of one block of code.",
+          "Structuring a game in classes (heroes, missions, events) rather than one block of code.",
           "Using a factory to create nine hero types without duplicating creation code.",
           "Building screens and managing their states in Avalonia, with C# and .NET."
-        ]
+        ],
+        "shots": []
       },
-      "portfolio": {
-        "excerpt": "My online CV, built with Nuxt 4 and Tailwind CSS, in French and English.",
-        "description": "This site is my online CV. I built it with Nuxt 4 and Tailwind CSS, with content in French and English, shared state with Pinia and forms validated with vee-validate. Project pages are generated from a store and the layout adapts to mobile screens.",
+      "bibliotheque": {
+        "excerpt": "A Python library management app, built in a team of three.",
+        "description": "Bibliothèque is a Python application I built in a team of three. It manages users, books and their copies, loans with due dates, subscriptions, reservations with a waiting list and penalties. Histories exist for both users and books. Data is saved as JSON, with CSV import and export. The interface uses Tkinter and the code is covered by pytest tests.",
         "features": [
-          "Bilingual FR / EN site with prefixed routes",
-          "Reusable Vue components",
-          "Shared state with Pinia",
-          "Contact form validated with vee-validate",
-          "Responsive layout with Tailwind CSS",
-          "Project pages generated from a store"
+          "Users, books and copies",
+          "Loans with due dates",
+          "Subscriptions, reservations and waiting list",
+          "Penalties and histories",
+          "JSON storage, CSV import and export",
+          "Tkinter interface and pytest tests"
         ],
         "learned": [
-          "Internationalising a site: each text lives in a file per language.",
-          "Sharing state between several components with Pinia.",
-          "Adapting a layout to every screen size with Tailwind CSS."
-        ]
+          "Modelling a domain in OOP: loan, reservation and penalty rules must stay consistent across classes.",
+          "Working as three on the same Git repository, with regular commits.",
+          "Writing pytest tests: I learned to read a test to see what it checks, instead of copying it."
+        ],
+        "shots": []
+      },
+      "portfolio": {
+        "excerpt": "This site: my online CV, in French and English, built with Nuxt 4 in my Ay art direction.",
+        "description": "This site is my online CV. I built it with Nuxt 4 and Tailwind CSS, in French and English, with a light and a dark theme. It follows Ay, the art direction I use for all my projects: peach background, a single coral, Bricolage Grotesque for headings. Project pages are generated from a Pinia store and the site is published to GitHub Pages on every push.",
+        "features": [
+          "Bilingual FR / EN site with prefixed routes",
+          "Light and dark theme, following the system by default",
+          "Project pages generated from a Pinia store",
+          "Static generation and automatic publishing to GitHub Pages",
+          "SEO meta, sitemap and JSON-LD structured data"
+        ],
+        "learned": [
+          "Internationalising a site: each text lives in one file per language.",
+          "Applying a design system with CSS tokens, in light and dark.",
+          "Generating a static site with Nuxt and publishing it with GitHub Actions."
+        ],
+        "shots": []
       }
     }
   }

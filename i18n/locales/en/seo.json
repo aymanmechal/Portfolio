@@ -2,17 +2,17 @@
   "seo": {
     "jobTitle": "Full stack developer student",
     "home": {
-      "title": "Ayman Mechal · Full stack developer student on work-study in Bordeaux",
-      "description": "Software development Bachelor student in Bordeaux, looking for a full stack developer work-study placement: Java, Python, Vue and Nuxt."
+      "title": "Ayman Mechal · Full stack developer student, apprenticeship in Bordeaux",
+      "description": "3rd-year student at Sup de Vinci Bordeaux, looking for a full stack developer apprenticeship. My projects: AyBar, Lueur, Cintré, an Express API and more."
     },
     "contact": {
       "title": "Contact · Ayman Mechal",
-      "description": "Contact Ayman Mechal, full stack developer student looking for a work-study placement: email, phone, LinkedIn and GitHub."
+      "description": "Contact Ayman Mechal, full stack developer student looking for an apprenticeship: email, phone, LinkedIn and GitHub."
     },
     "project": {
-      "pageTitle": "{title} · Project by Ayman Mechal",
+      "pageTitle": "{title} · Ayman Mechal's project",
       "notFoundTitle": "Project not found · Ayman Mechal",
-      "notFoundDescription": "This project does not exist or is no longer available."
+      "notFoundDescription": "This project doesn't exist or is no longer available."
     }
   }
 }

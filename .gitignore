@@ -25,3 +25,6 @@ logs
 
 # Skill SEO (clone local)
 claude-seo/
+
+# Captures de vérification Impeccable
+.impeccable/review/

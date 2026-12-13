@@ -1,32 +1,31 @@
 {
   "parcours": {
     "title": "Parcours",
-    "items": {
-      "0": {
+    "items": [
+      {
         "date": "2024 – 2027",
         "title": "Sup de Vinci Bordeaux",
-        "lines": [
-          "Bachelor Développement Informatique",
-          "B3 en cours"
-        ]
+        "text": "Bachelor Développement Informatique, B3 en cours."
       },
-      "1": {
+      {
         "date": "2019 – 2022",
         "title": "Lycée Philippe Cousteau",
-        "lines": [
-          "Baccalauréat général : Maths, NSI, Physique-Chimie"
-        ]
+        "text": "Baccalauréat général : Maths, NSI, Physique-Chimie."
       }
-    },
-    "extras": {
-      "languages": {
+    ],
+    "extras": [
+      {
         "label": "Langues",
-        "text": "Français, Anglais (B2), Espagnol (A2)"
+        "text": "Français, anglais (B2), espagnol (A2)"
       },
-      "interests": {
+      {
+        "label": "Mobilité",
+        "text": "Permis B, véhiculé, en Nouvelle-Aquitaine"
+      },
+      {
         "label": "Centres d'intérêt",
         "text": "Football et sports, voyage et découverte culturelle, musique"
       }
-    }
+    ]
   }
 }

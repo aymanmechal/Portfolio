@@ -1,75 +1,30 @@
-# Nuxt Minimal Starter
+# Portfolio d'Ayman Mechal
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Mon CV en ligne : https://aymanmechal.github.io/Portfolio/
 
-## Setup
+Nuxt 4, Vue 3, Tailwind CSS, Pinia et @nuxtjs/i18n (français par défaut, anglais sous `/en`). Le site suit Ay, ma direction artistique (`DESIGN.md`), en thème clair et sombre.
 
-Make sure to install dependencies:
+## Lancer
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev        # http://localhost:3000
+npm run generate   # site statique dans .output/public
 ```
 
-## Development Server
+## Où modifier quoi
 
-Start the development server on `http://localhost:3000`:
+| Quoi | Où |
+|---|---|
+| Liste des projets, liens, captures | `app/data/projects.ts` |
+| Textes des projets (FR / EN) | `i18n/locales/{fr,en}/projects.json` |
+| Compétences | `app/data/skills.ts` et `i18n/locales/{fr,en}/skills.json` |
+| Coordonnées et CV | `app/data/contact.ts`, `public/cv/` |
+| Jetons de la DA | `app/assets/scss/main.scss` |
 
-```bash
-# npm
-npm run dev
+Les captures viennent des apps elles-mêmes : AyBar (dépôt aybar-site, mode simulé), Lueur (dépôt Lueur) et Cintré (app en ligne, mode démo). Leur origine est notée dans le fichier `.json` à côté de chaque image.
 
-# pnpm
-pnpm dev
+## Publication
 
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Chaque push sur `main` génère le site et le publie sur GitHub Pages (`.github/workflows/deploy.yml`).
+Sous Windows, `nuxi generate` avec `NUXT_APP_BASE_URL=/Portfolio/` échoue sur la page `/en` (EISDIR) ; la génération sous Linux, dans la CI, fonctionne.

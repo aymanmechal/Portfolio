@@ -1,13 +1,13 @@
 {
   "common": {
-    "aria": {
-      "home": "Back to home"
-    },
     "skip": "Skip to content",
-    "error": "Error",
-    "oops": "Oops",
-    "error_text": "An error occurred.",
+    "home": "Home, Ayman Mechal",
+    "error": "Error {code}",
+    "error_title": "This page doesn't exist",
+    "error_text": "The link may be old. My projects are on the home page.",
     "back_home": "Back to home",
-    "marquee": "Full stack developer work-study placement • Bordeaux • Available • Java • Python • C# • Vue • Docker"
+    "new_tab": "(new tab)",
+    "error_title_other": "Something went wrong",
+    "error_text_other": "Try again in a moment, or go back to the home page."
   }
 }

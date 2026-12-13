@@ -1,47 +1,30 @@
 <template>
-  <div class="error-page">
-    <main class="container error-page__inner">
-      <p class="label">{{ t('common.error') }}{{ error?.statusCode ? ` ${error.statusCode}` : '' }}</p>
-      <h1 class="h-hero error-page__title">{{ t('common.oops') }}</h1>
-      <p class="error-page__text">{{ t('common.error_text') }}</p>
-      <div class="error-page__action">
-        <BaseButton :text="t('common.back_home')" @custom-click="handleBack" />
-      </div>
-    </main>
-  </div>
+  <NuxtLayout>
+    <section class="wrap error">
+      <h1 class="error__title">{{ t(notFound ? 'common.error_title' : 'common.error_title_other') }}</h1>
+      <p class="error__text">
+        {{ t(notFound ? 'common.error_text' : 'common.error_text_other') }}
+        <span class="num">{{ t('common.error', { code }) }}.</span>
+      </p>
+      <button type="button" class="btn btn-primary btn-big" @click="clearError({ redirect: localePath('/') })">
+        <Icon name="ph:arrow-left-bold" />
+        {{ t('common.back_home') }}
+      </button>
+    </section>
+  </NuxtLayout>
 </template>
 
-<script setup>
-const props = defineProps({
-  error: { type: Object, default: null }
-})
+<script setup lang="ts">
+const props = defineProps<{ error: { statusCode?: number } | null }>()
+const code = computed(() => props.error?.statusCode ?? 500)
+const notFound = computed(() => code.value === 404)
 
 const { t } = useI18n()
-
-const handleBack = () => {
-  clearError({ redirect: '/' })
-}
+const localePath = useLocalePath()
 </script>
 
-<style lang="scss" scoped>
-.error-page {
-  @apply flex min-h-screen bg-bg text-navy;
-}
-
-.error-page__inner {
-  @apply flex flex-col justify-center py-24;
-}
-
-.error-page__title {
-  @apply mt-4;
-  font-size: clamp(3rem, 9vw, 7rem);
-}
-
-.error-page__text {
-  @apply mt-6 font-sans text-lg text-navy md:text-xl;
-}
-
-.error-page__action {
-  @apply mt-10;
-}
+<style scoped>
+.error { display: grid; gap: var(--s-4); justify-items: start; padding-block: var(--s-9); }
+.error__title { font-size: var(--title-xl); }
+.error__text { font-size: var(--text-lg); color: var(--muted); margin-bottom: var(--s-3); }
 </style>

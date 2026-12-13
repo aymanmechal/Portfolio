@@ -1,13 +1,13 @@
 {
   "common": {
-    "aria": {
-      "home": "Retour à l'accueil"
-    },
     "skip": "Aller au contenu",
-    "error": "Erreur",
-    "oops": "Oups",
-    "error_text": "Une erreur est survenue.",
+    "home": "Accueil, Ayman Mechal",
+    "error": "Erreur {code}",
+    "error_title": "Cette page n'existe pas",
+    "error_text": "Le lien est peut-être ancien. Mes projets sont sur l'accueil.",
     "back_home": "Retour à l'accueil",
-    "marquee": "Alternance développeur full stack • Bordeaux • Disponible • Java • Python • C# • Vue • Docker"
+    "new_tab": "(nouvel onglet)",
+    "error_title_other": "Une erreur est survenue",
+    "error_text_other": "Réessaie dans un instant, ou reviens à l'accueil."
   }
 }

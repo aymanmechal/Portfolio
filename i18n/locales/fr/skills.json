@@ -1,37 +1,36 @@
 {
   "skills": {
     "title": "Compétences",
-    "example_label": "Ex. :",
+    "lead": "Ce que j'utilise, et où le voir dans mes projets.",
+    "seen_in": "Dans",
     "items": {
-      "0": {
+      "languages": {
         "title": "Langages",
-        "text": "Je code en Java, Python, C#, PHP et JavaScript / TypeScript, et j'écris mes requêtes en SQL.",
-        "examples": "Java, Python, C#, PHP, JavaScript, TypeScript, SQL"
+        "text": "J'écris en Java, Python, C#, PHP et JavaScript / TypeScript, et mes requêtes en SQL."
       },
-      "1": {
-        "title": "Back-end",
-        "text": "Je conçois une logique métier et des endpoints qui échangent du JSON, avec FastAPI ou PHP.",
-        "examples": "Python FastAPI, PHP, C# / .NET (Avalonia), POO, JSON"
-      },
-      "2": {
+      "front": {
         "title": "Front-end",
-        "text": "Je construis des interfaces en Vue 3 et Nuxt, avec des composants et un store Pinia.",
-        "examples": "Vue.js 3, Nuxt, TypeScript, Tailwind CSS, Pinia, HTML, CSS"
+        "text": "Je construis des interfaces en Vue et en React, typées en TypeScript, utilisables au clavier."
       },
-      "3": {
-        "title": "Bases de données & data",
-        "text": "Je modélise des données en SQL et je traite des fichiers CSV et JSON, jusqu'à un modèle de prédiction.",
-        "examples": "SQL, SQLite, JSON, CSV, scikit-learn"
+      "back": {
+        "title": "Back-end",
+        "text": "Je conçois des API REST : routes, validation des entrées, authentification et base de données."
       },
-      "4": {
-        "title": "Outils & livraison",
-        "text": "Je versionne mon code avec Git et je lance mes services avec Docker Compose.",
-        "examples": "Git, GitHub, GitLab, Docker, Docker Compose, notions de CI/CD"
+      "desktop": {
+        "title": "Logiciel de bureau",
+        "text": "Je fais des apps Windows qui s'installent, se mettent à jour seules et consomment peu."
       },
-      "5": {
+      "data": {
+        "title": "Données",
+        "text": "Je traite des fichiers CSV et JSON, et j'entraîne des modèles de prédiction simples."
+      },
+      "delivery": {
+        "title": "Tests et livraison",
+        "text": "Je teste mon code et j'automatise sa publication : rien ne part si un test échoue."
+      },
+      "methods": {
         "title": "Méthodes",
-        "text": "Je travaille en équipe selon la méthode Agile / Scrum, et je teste mon code avec pytest.",
-        "examples": "Agile / Scrum, tests, travail en équipe"
+        "text": "Je travaille en équipe en Agile / Scrum, sur un dépôt Git commun."
       }
     }
   }

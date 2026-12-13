@@ -1,17 +1,17 @@
 {
   "header": {
-    "aria": {
-      "nav": "Navigation principale",
-      "lang": "Choix de la langue"
-    },
-    "cv": "CV",
-    "menu": "Menu",
-    "close": "Fermer",
+    "nav_label": "Navigation principale",
+    "lang_label": "Langue",
     "nav": {
       "projects": "Projets",
       "skills": "Compétences",
       "parcours": "Parcours",
       "contact": "Contact"
-    }
+    },
+    "cv": "CV",
+    "menu": "Menu",
+    "close": "Fermer le menu",
+    "theme_dark": "Passer en thème sombre",
+    "theme_light": "Passer en thème clair"
   }
 }

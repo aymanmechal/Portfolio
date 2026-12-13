@@ -1,119 +1,74 @@
 <template>
-    <section class="parcours" id="parcours">
-        <div class="container parcours-inner">
-            <h2 class="h-section" v-reveal>
-                <span class="em-serif">{{ t('parcours.title') }}</span>
-            </h2>
+  <section id="parcours" class="section wrap" aria-labelledby="parcours-title">
+    <div class="section-head">
+      <h2 id="parcours-title">{{ t('parcours.title') }}</h2>
+    </div>
 
-            <ol class="parcours-list">
-                <li
-                    v-for="(item, index) in parcours"
-                    :key="item.title"
-                    class="parcours-item"
-                    :class="dotClasses[index % dotClasses.length]"
-                    v-reveal
-                >
-                    <p class="parcours-date">
-                        <span class="parcours-dot" aria-hidden="true"></span>
-                        {{ item.date }}
-                    </p>
-                    <div class="parcours-body">
-                        <h3 class="parcours-name">{{ item.title }}</h3>
-                        <ul class="parcours-lines">
-                            <li v-for="line in item.lines" :key="line" class="parcours-line">
-                                {{ line }}
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-            </ol>
+    <div class="parcours">
+      <ol class="steps">
+        <li v-for="item in items" :key="item.title" class="step">
+          <span class="step__date num">{{ item.date }}</span>
+          <div>
+            <h3 class="step__title">{{ item.title }}</h3>
+            <p class="step__text">{{ item.text }}</p>
+          </div>
+        </li>
+      </ol>
 
-            <dl class="parcours-extras" v-reveal>
-                <div class="parcours-extra">
-                    <dt class="label">{{ t('parcours.extras.languages.label') }}</dt>
-                    <dd class="parcours-extra-text">{{ t('parcours.extras.languages.text') }}</dd>
-                </div>
-                <div class="parcours-extra">
-                    <dt class="label">{{ t('parcours.extras.interests.label') }}</dt>
-                    <dd class="parcours-extra-text">{{ t('parcours.extras.interests.text') }}</dd>
-                </div>
-            </dl>
+      <dl class="extras">
+        <div v-for="extra in extras" :key="extra.label" class="extra">
+          <dt>{{ extra.label }}</dt>
+          <dd>{{ extra.text }}</dd>
         </div>
-    </section>
+      </dl>
+    </div>
+  </section>
 </template>
 
-<script setup>
-const { t, tm } = useI18n()
+<script setup lang="ts">
+import { computed } from 'vue'
 
-const dotClasses = ['parcours-item--blue', 'parcours-item--yellow']
+const { t, tm, rt } = useI18n()
 
-const parcours = computed(() =>
-    Object.keys(tm('parcours.items')).map((key) => ({
-        date: t(`parcours.items.${key}.date`),
-        title: t(`parcours.items.${key}.title`),
-        lines: tm(`parcours.items.${key}.lines`).map((_, i) => t(`parcours.items.${key}.lines.${i}`))
-    }))
-)
+type Entry = Record<string, unknown>
+const read = (key: string) =>
+  computed(() =>
+    (tm(key) as Entry[]).map((entry) =>
+      Object.fromEntries(Object.entries(entry).map(([k, v]) => [k, rt(v as never)]))
+    )
+  )
+const items = read('parcours.items')
+const extras = read('parcours.extras')
 </script>
 
-<style lang="scss" scoped>
-.parcours {
-    @apply py-20 md:py-28;
+<style scoped>
+.parcours { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--s-7); align-items: start; }
+.step {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-block: var(--s-5);
+  border-top: 1px solid var(--line);
 }
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step__date { color: var(--muted); font-size: var(--text-sm); font-weight: 500; padding-top: 4px; }
+.step__title { font-size: var(--title-sm); letter-spacing: -0.02em; }
+.step__text { margin-top: 4px; color: var(--muted); }
 
-.parcours-inner {
-    @apply flex flex-col gap-12;
+.extras {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: var(--s-2) var(--s-5);
 }
+.extra { padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.extra:last-child { border-bottom: 0; }
+.extra dt { font-size: var(--text-sm); font-weight: 500; color: var(--muted); }
+.extra dd { margin-top: 2px; }
 
-.parcours-list {
-    @apply flex flex-col;
+@media (max-width: 900px) {
+  .parcours { grid-template-columns: minmax(0, 1fr); }
 }
-
-.parcours-item {
-    @apply grid grid-cols-1 gap-3 border-t border-navy/10 py-10 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-10;
-}
-
-.parcours-date {
-    @apply flex items-center gap-3 pt-2 text-sm font-semibold text-muted;
-}
-
-.parcours-dot {
-    @apply inline-block h-3.5 w-3.5 shrink-0 rounded-full;
-}
-
-.parcours-item--blue .parcours-dot {
-    @apply bg-blue;
-}
-
-.parcours-item--yellow .parcours-dot {
-    @apply bg-yellow;
-}
-
-.parcours-body {
-    @apply flex flex-col gap-4;
-}
-
-.parcours-name {
-    @apply font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-tight text-navy;
-}
-
-.parcours-lines {
-    @apply flex flex-col gap-1.5;
-}
-
-.parcours-line {
-    @apply max-w-[65ch] text-[1.0625rem] leading-relaxed text-navy md:text-lg;
-}
-
-.parcours-extras {
-    @apply grid grid-cols-1 gap-6 border-t border-navy/10 pt-10 md:grid-cols-2;
-}
-
-.parcours-extra {
-    @apply flex flex-col gap-2;
-}
-
-.parcours-extra-text {
-    @apply max-w-[65ch] text-[1.0625rem] leading-relaxed text-navy md:text-lg;
+@media (max-width: 520px) {
+  .step { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
 }
 </style>

@@ -1,21 +1,20 @@
 {
   "contact": {
-    "title": "ME CONTACTER",
-    "intro": "Le moyen le plus simple de me joindre : un email, un appel ou LinkedIn. Je réponds rapidement.",
-    "form": {
-      "fields": {
-        "name": "Nom",
-        "email": "Email",
-        "subject": "Objet",
-        "message": "Message"
-      },
-      "placeholders": {
-        "name": "Nom",
-        "email": "Email",
-        "subject": "Objet",
-        "message": "Message"
-      },
-      "button": "Envoyer"
-    }
+    "title": "Me contacter",
+    "intro": "Je cherche une alternance de développeur full stack, à Bordeaux ou en Nouvelle-Aquitaine. Un mail, un appel ou un message sur LinkedIn : je réponds vite.",
+    "labels": {
+      "email": "Email",
+      "phone": "Téléphone",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    },
+    "write": "M'écrire",
+    "copy": "Copier l'adresse",
+    "copied": "Adresse copiée.",
+    "copy_failed": "Impossible de copier. L'adresse est écrite juste à côté.",
+    "cv": "Télécharger mon CV",
+    "cv_meta": "PDF",
+    "footer_note": "Site fait avec Nuxt, dans ma direction artistique Ay.",
+    "copyright": "© {year} Ayman Mechal, Bordeaux"
   }
 }

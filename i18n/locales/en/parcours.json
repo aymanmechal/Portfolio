@@ -1,32 +1,31 @@
 {
   "parcours": {
     "title": "Education",
-    "items": {
-      "0": {
+    "items": [
+      {
         "date": "2024 – 2027",
         "title": "Sup de Vinci Bordeaux",
-        "lines": [
-          "Bachelor in Software Development",
-          "3rd year in progress"
-        ]
+        "text": "Bachelor's degree in Software Development, currently in 3rd year."
       },
-      "1": {
+      {
         "date": "2019 – 2022",
         "title": "Lycée Philippe Cousteau",
-        "lines": [
-          "General baccalaureate: Maths, NSI, Physics-Chemistry"
-        ]
+        "text": "French baccalaureate: Maths, Computer Science, Physics-Chemistry."
       }
-    },
-    "extras": {
-      "languages": {
+    ],
+    "extras": [
+      {
         "label": "Languages",
         "text": "French, English (B2), Spanish (A2)"
       },
-      "interests": {
+      {
+        "label": "Mobility",
+        "text": "Driving licence, own car, across Nouvelle-Aquitaine"
+      },
+      {
         "label": "Interests",
-        "text": "Football and sports, travel and cultural discovery, music"
+        "text": "Football and sports, travel and culture, music"
       }
-    }
+    ]
   }
 }

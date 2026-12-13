@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "title": "Design System: Portfolio d'Ayman Mechal",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "shadow-1",
+        "value": "0 1px 2px rgb(120 50 20 / .08)",
+        "purpose": "Onglet actif du sélecteur de langue."
+      },
+      {
+        "name": "shadow-2",
+        "value": "0 2px 4px rgb(120 50 20 / .06), 0 8px 20px -8px rgb(120 50 20 / .22)",
+        "purpose": "Panneau de contact, fenêtres Lueur, survol du lien projet suivant."
+      },
+      {
+        "name": "shadow-3",
+        "value": "0 2px 6px rgb(120 50 20 / .08), 0 22px 52px -18px rgb(120 50 20 / .32)",
+        "purpose": "Fenêtre du héros, écrans Cintré, menu mobile, bulle."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(.34,1.45,.64,1)",
+        "purpose": "Appui, entrée de la fenêtre du héros, bulle."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Fondus et couleurs."
+      },
+      {
+        "name": "dur-fast",
+        "value": "140ms",
+        "purpose": "Survol, appui."
+      },
+      {
+        "name": "dur-mid",
+        "value": "220ms",
+        "purpose": "Thème, menus."
+      },
+      {
+        "name": "dur-slow",
+        "value": "380ms",
+        "purpose": "Entrée de la fenêtre du héros et de la bulle."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "desktop-split",
+        "value": "980px"
+      }
+    ]
+  },
+  "narrative": {
+    "northStar": "Un bureau chaud où les logiciels d'Ayman tournent",
+    "overview": "Application de la DA Ay (ma-da) au portfolio : fond pêche ou brun encre, un seul corail, captures réelles en fenêtres et panneaux.",
+    "keyCharacteristics": [
+      "Captures réelles",
+      "Un seul corail par écran",
+      "Listes à filets",
+      "Logos Ay par projet"
+    ]
+  }
+}

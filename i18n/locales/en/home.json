@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "Ayman Mechal",
+    "lead": "Student developer in Bordeaux. I build complete software, from the interface to the installer, and I ship it.",
+    "status": "Looking for a full stack developer apprenticeship",
+    "rhythm": "2 weeks at school, 2 weeks at work. From now, or for my Master's year starting August 2027.",
+    "cta_projects": "See my projects",
+    "cta_cv": "Download my CV",
+    "hero_caption": "AyBar, my dock for Windows, with the Now playing panel open.",
+    "hero_alt": "The AyBar dock at the bottom of the screen, with the music panel open above it.",
+    "facts": [
+      "3rd year at Sup de Vinci Bordeaux",
+      "English B2",
+      "Driving licence, own car"
+    ],
+    "play": "Play the video",
+    "pause": "Pause the video"
+  }
+}

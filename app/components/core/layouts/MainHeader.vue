@@ -1,55 +1,63 @@
 <template>
-  <header class="main-header" @keydown.esc="closeMenu">
-    <div class="container main-header__inner">
-      <AppLogo />
+  <header class="top" @keydown.esc="open = false">
+    <div class="wrap top__in">
+      <NuxtLink :to="localePath('/')" class="top__logo" :aria-label="t('common.home')">
+        <AyLogo mark="portfolio" class="top__mark" />
+        <span>Ayman Mechal</span>
+      </NuxtLink>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        :aria-expanded="isOpen ? 'true' : 'false'"
-        aria-controls="main-nav"
-        @click="isOpen = !isOpen"
-      >
-        {{ isOpen ? t('header.close') : t('header.menu') }}
-      </button>
-
-      <nav id="main-nav" class="main-nav" :class="{ 'is-open': isOpen }" :aria-label="t('header.aria.nav')">
-        <ul class="main-nav__list">
-          <li v-for="item in navItems" :key="item.hash">
-            <NuxtLink
-              :to="{ path: localePath('/'), hash: item.hash }"
-              class="pill main-nav__link"
-              @click="closeMenu"
-            >
-              {{ t(item.key) }}
-            </NuxtLink>
-          </li>
-        </ul>
-
-        <div class="main-nav__tools">
-          <a :href="asset(contact.cv)" download class="btn btn-primary main-nav__cv">
-            {{ t('header.cv') }}
-          </a>
-
-          <ul class="main-nav__langs" :aria-label="t('header.aria.lang')">
-            <li v-for="item in localeItems" :key="item.code">
-              <NuxtLink
-                :to="switchLocalePath(item.code)"
-                :class="['pill main-nav__lang', { 'is-active': item.code === locale }]"
-                :aria-current="item.code === locale ? 'true' : undefined"
-                :hreflang="item.code"
-              >
-                {{ item.label }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
+      <nav id="main-nav" class="top__nav" :class="{ 'is-open': open }" :aria-label="t('header.nav_label')">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.hash"
+          :to="{ path: localePath('/'), hash: item.hash }"
+          class="top__link"
+          @click="open = false"
+        >
+          {{ t(item.key) }}
+        </NuxtLink>
+        <a :href="asset(contact.cv)" download class="btn btn-soft top__cv-menu">
+          <Icon name="ph:download-simple" />
+          {{ t('contact.cv') }}
+        </a>
       </nav>
+
+      <div class="top__tools">
+        <div class="langs" role="group" :aria-label="t('header.lang_label')">
+          <NuxtLink
+            v-for="code in ['fr', 'en']"
+            :key="code"
+            :to="switchLocalePath(code)"
+            class="langs__item"
+            :class="{ 'is-active': code === locale }"
+            :aria-current="code === locale ? 'true' : undefined"
+            :hreflang="code"
+            :lang="code"
+          >
+            {{ code.toUpperCase() }}
+          </NuxtLink>
+        </div>
+        <ThemeToggle />
+        <a :href="asset(contact.cv)" download class="btn btn-soft top__cv">
+          <Icon name="ph:download-simple" />
+          {{ t('header.cv') }}
+        </a>
+        <button
+          type="button"
+          class="btn btn-quiet top__menu"
+          :aria-expanded="open ? 'true' : 'false'"
+          aria-controls="main-nav"
+          :aria-label="open ? t('header.close') : t('header.menu')"
+          @click="open = !open"
+        >
+          <Icon :name="open ? 'ph:x' : 'ph:list'" />
+        </button>
+      </div>
     </div>
   </header>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { contact } from '~/data/contact'
 
@@ -58,10 +66,7 @@ const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const asset = usePublicAsset()
 
-const isOpen = ref(false)
-const closeMenu = () => {
-  isOpen.value = false
-}
+const open = ref(false)
 
 const navItems = [
   { key: 'header.nav.projects', hash: '#projects' },
@@ -69,63 +74,84 @@ const navItems = [
   { key: 'header.nav.parcours', hash: '#parcours' },
   { key: 'header.nav.contact', hash: '#contact' }
 ]
-
-const localeItems = [
-  { code: 'fr', label: 'FR' },
-  { code: 'en', label: 'EN' }
-]
 </script>
 
-<style lang="scss" scoped>
-.main-header {
-  @apply sticky top-0 z-30 border-b border-navy/10 bg-surface/80 backdrop-blur-md;
+<style scoped>
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
 }
-
-.main-header__inner {
-  @apply relative flex items-center justify-between gap-4 py-3.5;
+.top__in { display: flex; align-items: center; gap: var(--s-5); min-height: 64px; }
+.top__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  border-radius: var(--r-ctl);
+  white-space: nowrap;
 }
-
-.menu-toggle {
-  @apply rounded-full border-2 border-navy px-4 py-2 font-sans text-sm font-semibold text-navy cursor-pointer transition-colors duration-200 hover:bg-navy hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2;
+.top__mark { width: 30px; height: 30px; }
+.top__nav { display: flex; gap: var(--s-1); margin-left: var(--s-3); }
+.top__link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  transition: color var(--dur-fast), background var(--dur-fast);
 }
+.top__link:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.top__tools { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+.top__menu, .top__cv-menu { display: none; }
+.top__menu { padding: 9px; }
 
-.main-nav {
-  @apply hidden;
+.langs { display: flex; padding: 3px; gap: 2px; border-radius: var(--r-ctl); background: var(--sunk); }
+.langs__item {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 8px;
+  border-radius: 7px;
+  transition: color var(--dur-fast), background var(--dur-fast);
 }
+.langs__item:hover { color: var(--ink); }
+.langs__item.is-active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-1); }
 
-.main-nav.is-open {
-  @apply absolute left-0 right-0 top-full flex flex-col gap-4 border-b border-navy/10 bg-surface p-5 shadow-lg;
-}
-
-.main-nav__list,
-.main-nav__langs {
-  @apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
-}
-
-.main-nav__tools {
-  @apply flex flex-wrap items-center gap-3;
-}
-
-.main-nav__cv {
-  @apply px-5 py-2.5 text-sm;
-}
-
-.main-nav__lang {
-  @apply px-3 py-1.5 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-blush;
-}
-
-.main-nav__lang.is-active {
-  @apply bg-navy text-white;
-}
-
-@media (min-width: 768px) {
-  .menu-toggle {
-    @apply hidden;
+@media (max-width: 860px) {
+  .top__cv { display: none; }
+  .top__menu { display: inline-flex; }
+  .top__nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: var(--s-4);
+    right: var(--s-4);
+    margin: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    background: var(--surface);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-3);
   }
-
-  .main-nav,
-  .main-nav.is-open {
-    @apply static flex flex-row items-center gap-6 border-0 bg-transparent p-0 shadow-none;
-  }
+  [data-theme='dark'] .top__nav { box-shadow: 0 0 0 1px var(--line), 0 16px 36px -10px rgb(0 0 0 / 0.75); }
+  .top__nav.is-open { display: flex; }
+  .top__link { font-size: 15px; padding: 12px; color: var(--ink); }
+  .top__cv-menu { display: inline-flex; margin-top: 6px; justify-content: flex-start; padding: 12px; }
+}
+@media (max-width: 400px) {
+  .top__logo span { display: none; }
 }
 </style>

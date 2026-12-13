@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "Ayman Mechal",
+    "lead": "Étudiant développeur à Bordeaux. Je construis des logiciels complets, de l'interface à l'installeur, et je les publie.",
+    "status": "Je cherche une alternance de développeur full stack",
+    "rhythm": "2 semaines école, 2 semaines entreprise. Dès maintenant ou en M1, à partir d'août 2027.",
+    "cta_projects": "Voir mes projets",
+    "cta_cv": "Télécharger mon CV",
+    "hero_caption": "AyBar, mon dock pour Windows, avec le panneau « En cours de lecture » ouvert.",
+    "hero_alt": "Le dock AyBar en bas de l'écran, avec le panneau de lecture musicale ouvert au-dessus.",
+    "facts": [
+      "B3 à Sup de Vinci Bordeaux",
+      "Anglais B2",
+      "Permis B, véhiculé"
+    ],
+    "play": "Lire la vidéo",
+    "pause": "Mettre la vidéo en pause"
+  }
+}

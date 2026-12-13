@@ -1,37 +1,128 @@
 {
   "projects": {
-    "label": "Projets",
-    "title": "Mes projets",
-    "titleLead": "Mes",
-    "titleAccent": "projets",
-    "subtitle": "Projets d'école et personnels : web, data et applications.",
-    "about": "À propos du projet",
-    "view": "Voir",
-    "viewCode": "Voir le code sur GitHub",
-    "viewDemo": "Voir la démo",
-    "stack": "Technologies",
-    "features": "Ce que le projet contient",
-    "learned": "Ce que j'ai appris",
-    "context": "Contexte",
-    "back": "Tous mes projets",
-    "next": "Projet suivant",
-    "notFound": "Projet introuvable.",
+    "title": "Projets",
+    "lead": "Trois logiciels que j'ai conçus et publiés, puis mes projets d'école et d'équipe.",
+    "others_title": "Autres projets",
     "contexts": {
-      "school": "Projet d'école",
       "personal": "Projet personnel",
+      "school": "Projet d'école",
       "team": "En équipe de 3"
     },
-    "tags": {
-      "ia": "IA",
-      "web": "Web",
-      "data": "Data",
-      "design": "Design",
-      "jeu": "Jeu",
-      "desktop": "Desktop",
-      "poo": "POO",
-      "tests": "Tests"
+    "links": {
+      "repo": "Code",
+      "site": "Site",
+      "download": "Télécharger"
     },
+    "open": "Voir le projet",
+    "back": "Tous les projets",
+    "next": "Projet suivant",
+    "stack": "Technologies",
+    "features": "Ce qu'il fait",
+    "tech": "Côté technique",
+    "learned": "Ce que j'ai appris",
+    "measures": "Mesures publiées",
+    "gallery": "Captures",
+    "shot_note": "Captures réelles de l'app.",
+    "notFound": "Ce projet n'existe pas.",
     "items": {
+      "aybar": {
+        "excerpt": "Un dock qui remplace la barre des tâches de Windows : les apps à gauche, 40 widgets au choix et un panneau derrière chacun.",
+        "description": "AyBar remplace la barre des tâches de Windows par un dock. Les apps épinglées et les fenêtres ouvertes sont à gauche, les widgets à droite : horloge, son, réseau, Bluetooth, notes, musique, vocal Discord, limites d'usage de Claude, ChatGPT, Gemini et Cursor. Chaque widget ouvre un panneau. Il s'installe sans droits administrateur et se met à jour tout seul, jamais pendant un jeu.",
+        "features": [
+          "Trois modes (Global, Dev, Jeu), chacun avec ses widgets et ses réglages d'énergie",
+          "Boost : plan haute performance et apps en arrière-plan fermées, puis tout est remis en place",
+          "Limites d'usage de Claude (plusieurs comptes), ChatGPT, Gemini et Cursor",
+          "Musique en cours et vocal Discord : qui parle, couper le micro, volume par personne",
+          "Notes enregistrées à chaque touche, avec une copie notes.md sur le disque",
+          "Plusieurs écrans, 9 styles en clair et en sombre, dock en bas ou en haut"
+        ],
+        "tech": [
+          "Processus principal Electron en JavaScript, appels Windows en PowerShell et C#.",
+          "Un test de fumée lance l'app en mode simulé, tue AyBar en pleine saisie et vérifie qu'aucune note n'est perdue.",
+          "Installeur NSIS avec electron-builder, publication par tag sur GitHub et mises à jour en arrière-plan."
+        ],
+        "measures": [
+          "0,6 à 1 % de processeur et environ 85 Mo au repos (Windows 11)",
+          "Environ 0,1 % de processeur pendant un jeu en plein écran",
+          "51 ms au pire entre un clic et l'affichage du panneau, sur 30 panneaux (mesure Linux, mode simulé)"
+        ],
+        "shots": [
+          "Panneau Lecture en cours d'AyBar : un morceau sur Spotify, la barre de lecture, le volume et les playlists épinglées.",
+          "Panneau Claude d'AyBar : session de 5 h à 39 %, semaine à 67 %, heures de réinitialisation.",
+          "Réglages d'AyBar : les modes Global, Dev et Jeu, et les 9 styles.",
+          "Panneau Notes d'AyBar avec une liste de courses.",
+          "Panneau Réseau d'AyBar : Ethernet à 1 Gb/s, débit en direct et un clavier Bluetooth.",
+          "Panneau Temps d'écran d'AyBar : 3 h aujourd'hui et la moyenne de la semaine."
+        ]
+      },
+      "lueur": {
+        "excerpt": "Une petite app Windows qui pilote toutes les LED du PC : bandes derrière l'écran, souris, clavier, RAM et carte graphique.",
+        "description": "Lueur pilote les LED du PC depuis une seule app : l'ambilight derrière l'écran et tout ce qu'OpenRGB sait gérer. On place chaque appareil sur un plan du bureau, et l'ambilight prend la couleur du bord d'écran le plus proche. Pas de compte ni de télémétrie : l'app ne parle qu'au PC et à GitHub pour les mises à jour.",
+        "features": [
+          "Trois ambiances : Léger, Équilibre et Ciné, qui s'active seul quand une vidéo passe en plein écran",
+          "Plan du bureau : écrans, tour, clavier et souris placés où ils sont vraiment",
+          "Un rôle par appareil : ambilight, couleur fixe, effets seulement ou éteint",
+          "Notifications Discord ou WhatsApp en respiration douce, dans la couleur de l'app",
+          "Effets en JSON, lancés d'un clic ou par une API locale documentée pour les IA",
+          "Mises à jour depuis l'app, avec contrôle de l'empreinte SHA-256"
+        ],
+        "tech": [
+          "Moteur en Python : capture d'écran avec dxcam, calcul des couleurs avec NumPy, envoi aux appareils avec OpenRGB.",
+          "Interface en HTML dans une fenêtre pywebview, icône près de l'horloge avec pystray.",
+          "Exécutable PyInstaller et installeur Inno Setup, sans droits administrateur."
+        ],
+        "measures": [
+          "Environ 0,8 % de processeur en ambiance Léger",
+          "Environ 2,8 % en ambiance Ciné, vidéo plein écran",
+          "Mesuré sur un Ryzen 5 5600X avec 2 bandes de 54 LED et un écran 1080p"
+        ],
+        "shots": [
+          "Lueur, onglet Ambiance : aperçu en direct des LED autour de l'écran.",
+          "Lueur, onglet Appareils : le plan du bureau avec deux écrans et une bande LED autour de l'écran principal.",
+          "Lueur, onglet Effets : la liste des effets à lancer."
+        ]
+      },
+      "cintre": {
+        "excerpt": "Une garde-robe dans le téléphone : ses pièces, ses envies, ses tenues et un calendrier. Tout reste sur l'appareil.",
+        "description": "Cintré est une garde-robe numérique pensée pour le téléphone. On y range ce qu'on possède, on note ce qui fait envie, on compose des tenues et on repère les pièces oubliées au fond du tiroir. Pas de compte ni de serveur : les données restent dans le navigateur, avec un export JSON pour les sauvegarder.",
+        "features": [
+          "Garde-robe avec recherche, filtres, tri et regroupement par rangement ou par type",
+          "Fiche de pièce avec photos, matière, taille et coût par port",
+          "Composeur de tenues, avec des idées tirées de l'harmonie des couleurs",
+          "Calendrier des tenues portées et prévues",
+          "Pièces oubliées signalées après 30 jours sans être portées",
+          "App installable qui marche hors ligne, avec un mode démo"
+        ],
+        "tech": [
+          "React 19 et TypeScript, avec Vite et react-router ; état géré par useReducer et Context.",
+          "Pièces dans le localStorage, photos dans IndexedDB, redimensionnées à 800 px.",
+          "Tests unitaires et d'intégration avec Vitest et Testing Library, parcours complets avec Playwright ; rien n'est publié si un test échoue."
+        ],
+        "shots": [
+          "Accueil de Cintré sur téléphone : « Ta garde-robe, enfin visible. », avec les boutons Ajouter une pièce et Ma garde-robe.",
+          "Garde-robe de démo dans Cintré : un rappel « 2 pièces dorment dans ta garde-robe » et une chemise en lin marquée À ressortir.",
+          "Tenues dans Cintré : la tenue « Sortie d'été » avec une robe fleurie, des bottines noires et un sac.",
+          "Calendrier de Cintré : décembre 2026, avec les tenues notées les 8, 10 et 12."
+        ]
+      },
+      "barca-tickets": {
+        "excerpt": "L'API REST de billetterie des matchs du FC Barcelone : prévente pour les socios, paiement, billets à code unique et contrôle à l'entrée.",
+        "description": "Barça Tickets est l'API de billetterie des matchs du FC Barcelone au Spotify Camp Nou. Elle gère le calendrier, l'achat de places par tribune, la prévente des socios, le paiement, les billets à code unique et leur contrôle au stade. Un match reporté prévient les détenteurs de billets ; un match annulé les rembourse. Toutes les routes se testent dans Swagger.",
+        "features": [
+          "Achat par tribune, limite de 4 billets par match et tribunes complètes",
+          "Prévente réservée aux socios, avec 20 % de remise",
+          "Billets à code unique, scannés à l'entrée par un steward",
+          "Report et annulation de match, avec remboursement automatique",
+          "Rôles et permissions : admin, socio, supporter, steward",
+          "Documentation Swagger et jeu de données de démo"
+        ],
+        "tech": [
+          "Express 5 et TypeScript, organisés en Clean Architecture : un contexte par domaine, en couches.",
+          "Base SQLite avec TypeORM, entrées validées avec zod, authentification par JWT.",
+          "TP de back-end de B3 à Sup de Vinci Bordeaux."
+        ],
+        "shots": []
+      },
       "cerealis": {
         "excerpt": "Une application qui prédit le meilleur moment pour vendre des céréales, avec Python et Vue 3.",
         "description": "J'ai construit Cerealis pour prédire le meilleur moment de vente de céréales. Le back en FastAPI expose des endpoints de lecture et d'ajout de données, stockées dans une base SQLite avec export CSV. Le modèle scikit-learn s'appuie sur des séries mensuelles de 1996 à 2025. Le front en Vue 3 et TypeScript affiche un tableau de bord, une carte et un graphique des prix. Le tout se lance avec Docker Compose.",
@@ -47,24 +138,8 @@
           "Concevoir une API FastAPI : je sépare les routes de lecture et d'ajout, et je vérifie les données reçues.",
           "Garder le même format de données entre la base SQLite, l'export CSV et le front Vue.",
           "Préparer des données de séries temporelles avant d'entraîner un modèle scikit-learn."
-        ]
-      },
-      "bibliotheque": {
-        "excerpt": "Une application Python de gestion de bibliothèque, réalisée en équipe de trois.",
-        "description": "Bibliothèque est une application Python que j'ai réalisée en équipe de trois. Elle gère les utilisateurs, les livres et leurs exemplaires, les emprunts avec date limite de retour, les abonnements, les réservations avec file d'attente et les pénalités. Les historiques existent côté utilisateur et côté livre. Les données sont sauvegardées en JSON, avec import et export CSV. L'interface est faite avec Tkinter et le code est couvert par des tests pytest.",
-        "features": [
-          "Utilisateurs, livres et exemplaires",
-          "Emprunts avec date limite de retour",
-          "Abonnements, réservations et file d'attente",
-          "Pénalités et historiques",
-          "Sauvegarde JSON, import et export CSV",
-          "Interface Tkinter et tests pytest"
         ],
-        "learned": [
-          "Modéliser un domaine en POO : les règles d'emprunt, de réservation et de pénalité doivent rester cohérentes entre les classes.",
-          "Travailler à trois sur un même dépôt Git, avec des commits réguliers.",
-          "Écrire des tests pytest : j'ai appris à lire un test pour savoir ce qu'il vérifie, au lieu de le copier."
-        ]
+        "shots": []
       },
       "donjonpad": {
         "excerpt": "Un jeu desktop de gestion de guilde d'aventuriers, en C# et Avalonia.",
@@ -81,24 +156,43 @@
           "Structurer un jeu en classes (héros, missions, événements) plutôt qu'en un seul bloc de code.",
           "Utiliser une factory pour créer neuf types de héros sans dupliquer le code de création.",
           "Construire des écrans et gérer leurs états dans Avalonia, en C# et .NET."
-        ]
+        ],
+        "shots": []
+      },
+      "bibliotheque": {
+        "excerpt": "Une application Python de gestion de bibliothèque, réalisée en équipe de trois.",
+        "description": "Bibliothèque est une application Python que j'ai réalisée en équipe de trois. Elle gère les utilisateurs, les livres et leurs exemplaires, les emprunts avec date limite de retour, les abonnements, les réservations avec file d'attente et les pénalités. Les historiques existent côté utilisateur et côté livre. Les données sont sauvegardées en JSON, avec import et export CSV. L'interface est faite avec Tkinter et le code est couvert par des tests pytest.",
+        "features": [
+          "Utilisateurs, livres et exemplaires",
+          "Emprunts avec date limite de retour",
+          "Abonnements, réservations et file d'attente",
+          "Pénalités et historiques",
+          "Sauvegarde JSON, import et export CSV",
+          "Interface Tkinter et tests pytest"
+        ],
+        "learned": [
+          "Modéliser un domaine en POO : les règles d'emprunt, de réservation et de pénalité doivent rester cohérentes entre les classes.",
+          "Travailler à trois sur un même dépôt Git, avec des commits réguliers.",
+          "Écrire des tests pytest : j'ai appris à lire un test pour savoir ce qu'il vérifie, au lieu de le copier."
+        ],
+        "shots": []
       },
       "portfolio": {
-        "excerpt": "Mon CV en ligne, construit avec Nuxt 4 et Tailwind CSS, en français et en anglais.",
-        "description": "Ce site est mon CV en ligne. Je l'ai construit avec Nuxt 4 et Tailwind CSS, avec un contenu en français et en anglais, un état partagé avec Pinia et des formulaires validés avec vee-validate. Les pages projets sont générées à partir d'un store et la mise en page s'adapte aux mobiles.",
+        "excerpt": "Ce site : mon CV en ligne, en français et en anglais, construit avec Nuxt 4 dans ma direction artistique Ay.",
+        "description": "Ce site est mon CV en ligne. Je l'ai construit avec Nuxt 4 et Tailwind CSS, en français et en anglais, avec un thème clair et un thème sombre. Il suit Ay, la direction artistique que j'utilise pour tous mes projets : fond pêche, un seul corail, Bricolage Grotesque pour les titres. Les pages projets sont générées depuis un store Pinia et le site est publié sur GitHub Pages à chaque push.",
         "features": [
           "Site bilingue FR / EN avec routes préfixées",
-          "Composants Vue réutilisables",
-          "État partagé avec Pinia",
-          "Formulaire de contact validé avec vee-validate",
-          "Mise en page responsive avec Tailwind CSS",
-          "Pages projets générées depuis un store"
+          "Thème clair et sombre, qui suit le système par défaut",
+          "Pages projets générées depuis un store Pinia",
+          "Génération statique et publication automatique sur GitHub Pages",
+          "Meta SEO, sitemap et données structurées JSON-LD"
         ],
         "learned": [
           "Internationaliser un site : chaque texte vit dans un fichier par langue.",
-          "Partager un état entre plusieurs composants avec Pinia.",
-          "Adapter une mise en page à tous les écrans avec Tailwind CSS."
-        ]
+          "Appliquer un système de design avec des jetons CSS, en clair comme en sombre.",
+          "Générer un site statique avec Nuxt et le publier avec GitHub Actions."
+        ],
+        "shots": []
       }
     }
   }

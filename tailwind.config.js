@@ -1,29 +1,35 @@
 /** @type {import('tailwindcss').Config} */
+// Jetons de la DA Ay (ma-da/DA.md, section 13, version Tailwind v3) : les valeurs vivent dans main.scss.
 export default {
   content: ['./app/**/*.{vue,js,ts}'],
   theme: {
     extend: {
       colors: {
-        bg: '#f6f1ec',
-        surface: '#ffffff',
-        navy: '#0b2233',
-        muted: '#5b6b78',
-        blue: '#213ded',
-        green: '#00b181',
-        yellow: '#e6c82a',
-        orange: '#ff5a1f',
-        sky: '#35b5f0',
-        blush: '#f0e2dd',
-        white: '#ffffff'
+        bg: 'var(--bg)',
+        surface: 'var(--surface)',
+        sunk: 'var(--sunk)',
+        line: 'var(--line)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+        accent: 'var(--accent)',
+        'accent-ink': 'var(--accent-ink)',
+        'on-accent': 'var(--on-accent)',
+        'accent-soft': 'var(--accent-soft)',
+        mint: 'var(--mint)'
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Fraunces', 'Georgia', 'serif']
+        display: ['var(--font-display)'],
+        sans: ['var(--font-text)']
       },
       borderRadius: {
-        card: '24px',
-        block: '12px'
+        ctl: 'var(--r-ctl)',
+        card: 'var(--r-card)',
+        win: 'var(--r-win)'
+      },
+      boxShadow: {
+        1: 'var(--shadow-1)',
+        2: 'var(--shadow-2)',
+        3: 'var(--shadow-3)'
       }
     }
   },

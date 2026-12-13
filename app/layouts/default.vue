@@ -1,6 +1,6 @@
 <template>
-  <div id="default-layout" class="min-h-screen bg-bg text-navy">
-    <a href="#main" class="skip-link">{{ t('common.skip') }}</a>
+  <div class="layout">
+    <a href="#main" class="skip">{{ t('common.skip') }}</a>
     <MainHeader />
     <main id="main">
       <slot />
@@ -9,12 +9,25 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const { t } = useI18n()
 </script>
 
-<style lang="scss" scoped>
-.skip-link {
-  @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-blue focus:px-4 focus:py-2 focus:text-white;
+<style scoped>
+.layout { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.skip {
+  position: fixed;
+  top: var(--s-3);
+  left: var(--s-3);
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: var(--r-ctl);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
 }
+.skip:focus-visible { transform: none; }
 </style>
